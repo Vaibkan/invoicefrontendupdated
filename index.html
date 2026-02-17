@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document OCR - AI-Powered Text Extraction</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style1.css">
 </head>
 <body>
   <!-- LOGIN OVERLAY -->
@@ -28,6 +28,7 @@
         <button id="loginBtn" class="btn btn-primary btn-block">Sign In</button>
         <p id="loginError" class="error-message">Invalid credentials</p>
         <p id="toggleAuth" class="auth-toggle">Don't have an account? <span>Sign Up</span></p>
+        <p id="demoMode" class="auth-toggle demo-mode">Just want to try Insights? <span>Use demo mode</span></p>
       </div>
     </div>
   </div>
@@ -53,8 +54,20 @@
     </div>
   </nav>
 
-  <!-- MAIN CONTENT -->
+  <!-- TAB NAV -->
   <div class="app-container">
+    <div class="tab-nav">
+      <button type="button" class="tab-btn active" data-tab="documents">
+        <span>📄</span>
+        <span>Documents</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="insights">
+        <span>📊</span>
+        <span>Insights</span>
+      </button>
+    </div>
+
+    <div id="documentsPanel" class="tab-panel active">
     <div class="main-content">
       <!-- Upload Section -->
       <div class="card upload-card">
@@ -132,10 +145,52 @@
         </div>
       </div>
     </div>
+    </div>
+
+    <div id="insightsPanel" class="tab-panel">
+      <div class="insights-dashboard">
+        <div class="insights-header">
+          <h2>Invoice Insights</h2>
+          <p class="insights-subtitle">Analytics from your bulk invoice data</p>
+        </div>
+        <div id="insightsEmpty" class="empty-state">
+          <div class="empty-state-icon">📊</div>
+          <h3>No invoice data yet</h3>
+          <p>Load analytics from the Documents tab, or try sample data to see how Insights looks.</p>
+          <button type="button" class="btn btn-primary" id="loadSampleDataBtn" style="margin-top: 1rem;">
+            <span>📋</span>
+            <span>Try with sample data</span>
+          </button>
+        </div>
+        <div id="insightsContent" class="insights-content" style="display: none;">
+          <div class="kpi-grid" id="insightsKpis"></div>
+          <div class="charts-grid">
+            <div class="chart-card">
+              <h3>Total by sender</h3>
+              <div class="chart-wrap"><canvas id="chartBySender"></canvas></div>
+            </div>
+            <div class="chart-card">
+              <h3>Total by recipient</h3>
+              <div class="chart-wrap"><canvas id="chartByRecipient"></canvas></div>
+            </div>
+          </div>
+          <div class="charts-grid">
+            <div class="chart-card chart-wide">
+              <h3>Amount by issue date</h3>
+              <div class="chart-wrap"><canvas id="chartByDate"></canvas></div>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Top line items (by amount)</h3>
+            <div class="chart-wrap"><canvas id="chartLineItems"></canvas></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="notification" id="notification"></div>
 
-  <script src="script.js"></script>
+  <script src="style1.js"></script>
 </body>
 </html>
